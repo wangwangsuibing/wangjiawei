@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f9">
-  <meta name="description" content="Wang Jiawei's personal space — autonomous driving, decision making, motion planning and engineering.">
+  <meta name="description" content="Wang Jiawei — autonomous driving research, embodied AI product design, world-model simulation and data-loop engineering.">
   <title>Wang Jiawei · Personal Space</title>
   <style>
     :root {
@@ -122,6 +122,24 @@
     .project-body h3 { margin: 0 0 5px; font-size: 13px; }
     .project-body p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
     .project-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; color: var(--blue); font-size: 10px; }
+    .timeline { padding: 8px 23px 10px; }
+    .timeline-item { display: grid; grid-template-columns: 118px minmax(0,1fr); gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .timeline-item:last-child { border-bottom: 0; }
+    .timeline-date { color: var(--blue); font-size: 11px; font-weight: 700; padding-top: 3px; }
+    .timeline-role { font-size: 14px; font-weight: 750; line-height: 1.45; }
+    .timeline-org { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .timeline-desc { margin: 9px 0 0; padding-left: 17px; color: #657080; font-size: 12px; }
+    .timeline-desc li { padding: 2px 0; }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .edu-card { padding: 18px; }
+    .edu-card h3 { margin: 0; font-size: 14px; }
+    .edu-card p { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+    .edu-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; color: var(--blue); font-size: 10px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 18px; }
+    .stat { border: 1px solid var(--line); background: var(--paper-soft); border-radius: 12px; padding: 10px 12px; }
+    .stat strong { display: block; color: var(--blue); font-size: 19px; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: 10px; }
+    body.dark .timeline-desc { color: #aab7c6; }
     .sidebar { display: grid; gap: 15px; position: sticky; top: 86px; }
     .side-card { padding: 18px; }
     .side-title { margin: 0 0 13px; font-size: 12px; letter-spacing: .04em; }
@@ -167,6 +185,12 @@
       .post { padding: 18px; }
       .project-grid { grid-template-columns: 1fr; }
       .project-art { height: 92px; }
+      .timeline { padding: 5px 18px 8px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .stat-grid { gap: 6px; }
+      .stat { padding: 9px 8px; }
+      .stat strong { font-size: 17px; }
       .sidebar { grid-template-columns: 1fr; }
       .sidebar .side-card:last-child { grid-column: auto; }
       .guest { padding: 17px; }
@@ -182,8 +206,9 @@
       <nav class="nav" aria-label="Main navigation">
         <a href="#home" data-zh="首页" data-en="Home">首页</a>
         <a href="#research" data-zh="研究" data-en="Research">研究</a>
+        <a href="#experience" data-zh="经历" data-en="Experience">经历</a>
         <a href="#projects" data-zh="项目" data-en="Projects">项目</a>
-        <a href="#about" data-zh="关于" data-en="About">关于</a>
+        <a href="#education" data-zh="教育" data-en="Education">教育</a>
       </nav>
       <div class="tools">
         <button class="tool-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
@@ -199,18 +224,23 @@
           <div class="profile-row">
             <img class="avatar" src="https://avatars.githubusercontent.com/u/185475747?v=4" alt="Wang Jiawei GitHub avatar">
             <div>
-              <div class="eyebrow">PERSONAL SPACE · 2026</div>
-              <h1>Wang Jiawei <span style="font-size:17px;color:#8a9aab;font-weight:450">/ 王</span></h1>
-              <div class="subtitle" data-zh="自动驾驶 · 决策与运动规划 · 工程实践" data-en="Autonomous Driving · Decision & Motion Planning · Engineering">自动驾驶 · 决策与运动规划 · 工程实践</div>
+              <div class="eyebrow">AUTONOMOUS DRIVING · EMBODIED AI</div>
+              <h1>Wang Jiawei <span style="font-size:17px;color:#8a9aab;font-weight:450">/ 王嘉伟</span></h1>
+              <div class="subtitle" data-zh="自动驾驶算法研究 · 具身智能产品 · 数据闭环" data-en="Autonomous Driving Research · Embodied AI Product · Data Loop">自动驾驶算法研究 · 具身智能产品 · 数据闭环</div>
             </div>
           </div>
-          <p class="intro" data-zh="你好，欢迎来到我的个人空间。我关注自动驾驶中的行为决策、车辆交互与连续轨迹规划，也喜欢把研究想法转化为可运行、可验证的工程项目。这里记录我的研究方向、项目实践与技术笔记。" data-en="Welcome to my personal space. I work around autonomous-driving decision making, vehicle interaction and continuous motion planning. I enjoy turning research ideas into practical, testable engineering projects. This site collects my research interests, projects and technical notes.">你好，欢迎来到我的个人空间。我关注自动驾驶中的行为决策、车辆交互与连续轨迹规划，也喜欢把研究想法转化为可运行、可验证的工程项目。这里记录我的研究方向、项目实践与技术笔记。</p>
+          <p class="intro" data-zh="你好，我是王嘉伟，吉林大学交通运输（自动驾驶）硕士研究生。我的经历横跨自动驾驶算法研究、仿真测试与具身智能产品设计，关注如何把算法能力转化为可验证的场景、工具和数据闭环。这里整理我的研究、产品实践与项目作品。" data-en="Hi, I’m Wang Jiawei, a master’s student in Transportation (Autonomous Driving) at Jilin University. My work spans autonomous-driving research, simulation testing and embodied-AI product design. I’m interested in turning algorithmic capabilities into verifiable scenarios, tools and data loops. This space brings together my research, product work and projects.">你好，我是王嘉伟，吉林大学交通运输（自动驾驶）硕士研究生。我的经历横跨自动驾驶算法研究、仿真测试与具身智能产品设计，关注如何把算法能力转化为可验证的场景、工具和数据闭环。这里整理我的研究、产品实践与项目作品。</p>
           <div class="chips">
-            <span class="chip">Reinforcement Learning</span>
-            <span class="chip">Transformer</span>
-            <span class="chip">Motion Planning</span>
-            <span class="chip">Highway-Env</span>
+            <span class="chip">Autonomous Driving</span>
+            <span class="chip">Embodied AI</span>
+            <span class="chip">World Model</span>
+            <span class="chip">Decision & Planning</span>
             <span class="chip">Data Loop</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><strong>50+</strong><span data-zh="数采需求 PRD" data-en="Data collection PRDs">数采需求 PRD</span></div>
+            <div class="stat"><strong>120+</strong><span data-zh="自动化测试用例" data-en="Automated test cases">自动化测试用例</span></div>
+            <div class="stat"><strong>9</strong><span data-zh="典型公路场景类别" data-en="Highway scenario types">典型公路场景类别</span></div>
           </div>
           <div class="profile-links">
             <a class="button primary" href="https://github.com/wangwangsuibing" target="_blank" rel="noreferrer">⌘ GitHub Profile ↗</a>
@@ -230,7 +260,7 @@
             <span class="post-label">RESEARCH</span>
           </div>
           <h3 data-zh="从行为决策到连续轨迹规划" data-en="From Behavior Decision to Motion Planning">从行为决策到连续轨迹规划</h3>
-          <p data-zh="围绕高速公路换道场景，关注驾驶风格表征、复杂交通交互、强化学习决策、多模态轨迹生成与安全评价。研究重点是让上层行为意图与下层连续运动规划形成清晰、可验证的协同链路。" data-en="My research explores highway lane changes, driving-style representation, interactive traffic scenarios, reinforcement-learning decision making, multi-modal trajectory generation and safety evaluation. A key interest is building a clear and verifiable connection between high-level intent and low-level motion planning.">围绕高速公路换道场景，关注驾驶风格表征、复杂交通交互、强化学习决策、多模态轨迹生成与安全评价。研究重点是让上层行为意图与下层连续运动规划形成清晰、可验证的协同链路。</p>
+          <p data-zh="围绕高速公路换道场景开展研究：利用 ST-VRAE、KMeans 与 SVM 进行周车驾驶风格识别；通过驾驶风格条件流匹配构造对抗周车行为，并研究基于 MAML-MDQN 的换道决策；进一步使用 Transformer 进行自车轨迹生成与规划，关注周车交互响应和执行轨迹的合理性。" data-en="My research explores highway lane changes, driving-style representation, interactive traffic scenarios, reinforcement-learning decision making, multi-modal trajectory generation and safety evaluation. A key interest is building a clear and verifiable connection between high-level intent and low-level motion planning.">围绕高速公路换道场景，关注驾驶风格表征、复杂交通交互、强化学习决策、多模态轨迹生成与安全评价。研究重点是让上层行为意图与下层连续运动规划形成清晰、可验证的协同链路。</p>
           <div class="visual">
             <svg viewBox="0 0 680 230" role="img" aria-label="Stylized highway lane and trajectory planning illustration">
               <defs>
@@ -257,6 +287,50 @@
           </div>
         </article>
 
+
+        <div class="section-head" id="experience">
+          <h2 data-zh="产业与产品经历" data-en="Industry & Product Experience">产业与产品经历</h2>
+          <span data-zh="Selected experience" data-en="Selected experience">Selected experience</span>
+        </div>
+        <article class="card timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2026.04 — 2026.09</div>
+            <div>
+              <div class="timeline-role">物理 AI 产品经理 · 51WORLD</div>
+              <div class="timeline-org">产品与设计部｜世界模型数据与仿真平台</div>
+              <ul class="timeline-desc">
+                <li>参与 Dataverse 世界模型数据平台与 Simone 3.9–4.0 仿真平台迭代，参与英伟达合作及自研 4DGS 数据闭环流程设计。</li>
+                <li>负责世界模型交通智能体从 0 到 1 的架构设计，规划规则驱动的响应式智能体与 AI 大模型驱动的对抗智能体。</li>
+                <li>通过竞品调研与用户画像分析，设计仿真平台自动驾驶评价系统；参与重卡多轴动力学自动驾驶模型设计。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2025.12 — 2026.03</div>
+            <div>
+              <div class="timeline-role">产品与项目实践 · 新石器无人车</div>
+              <div class="timeline-org">产品与项目部｜自动驾驶数据采集</div>
+              <ul class="timeline-desc">
+                <li>参与撰写 50+ 份数据采集需求 PRD，将算法场景需求转化为可落地的采集技术要求。</li>
+                <li>协同算法与数据平台团队推进数据采集终端研发和数据质量提升。</li>
+                <li>开发飞书–Cursor 数采项目 Agent 与 Skills 工作流，并参与数据采集平台打点、热力图功能迭代。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2024.06 — 2025.05</div>
+            <div>
+              <div class="timeline-role">产品研发实习生 · 公安部道路交通安全研究中心</div>
+              <div class="timeline-org">智能驾驶安全部｜公路网风险场景识别</div>
+              <ul class="timeline-desc">
+                <li>构建车辆运行指标体系，搭建多场景自动化仿真测试体系，设计 120+ 组测试用例，覆盖 9 类典型公路场景。</li>
+                <li>跟踪智能驾驶安全与风险识别技术，输出 3 篇行业技术洞察报告，梳理竞品功能与技术路线。</li>
+                <li>参与 G311 国省干线路网充电需求预测，使用遗传算法开展充电桩数量与能源配置分析。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
         <div class="section-head" id="projects">
           <h2 data-zh="项目与实践" data-en="Projects & Practice">项目与实践</h2>
           <span data-zh="Selected work" data-en="Selected work">Selected work</span>
@@ -267,61 +341,99 @@
             <div class="project-art dark">
               <svg viewBox="0 0 260 76" aria-hidden="true">
                 <g fill="none" stroke="#8db3d6" stroke-width="1.5">
-                  <rect x="7" y="19" width="68" height="39" rx="7" opacity=".8"/>
-                  <rect x="96" y="19" width="68" height="39" rx="7" opacity=".8"/>
-                  <rect x="185" y="19" width="68" height="39" rx="7" opacity=".8"/>
-                  <path d="M75 38H96M164 38H185" stroke="#c1d8ed" stroke-dasharray="3 3"/>
-                  <path d="M87 33L96 38L87 43M176 33L185 38L176 43"/>
+                  <rect x="7" y="19" width="68" height="39" rx="7"/><rect x="96" y="19" width="68" height="39" rx="7"/><rect x="185" y="19" width="68" height="39" rx="7"/>
+                  <path d="M75 38H96M164 38H185" stroke-dasharray="3 3"/><path d="M87 33L96 38L87 43M176 33L185 38L176 43"/>
                 </g>
-                <g fill="#e0edf8" font-size="9" text-anchor="middle"><text x="41" y="42">COLLECT</text><text x="130" y="42">MANAGE</text><text x="219" y="42">TEST</text></g>
+                <g fill="#e0edf8" font-size="9" text-anchor="middle"><text x="41" y="42">COLLECT</text><text x="130" y="42">MANAGE</text><text x="219" y="42">SIMULATE</text></g>
               </svg>
             </div>
             <div class="project-body">
-              <h3 data-zh="自动驾驶数据闭环平台" data-en="Autonomous Driving Data Loop">自动驾驶数据闭环平台</h3>
-              <p data-zh="数据采集、场景资产管理与仿真测试的全流程作品集 Demo。" data-en="A portfolio demo covering data collection, scenario asset management and simulation testing.">数据采集、场景资产管理与仿真测试的全流程作品集 Demo。</p>
-              <div class="project-foot"><span>Python · FastAPI · JS</span><span>View ↗</span></div>
+              <h3 data-zh="具身智能数据闭环平台" data-en="Embodied AI Data Loop Platform">具身智能数据闭环平台</h3>
+              <p data-zh="设计“数据采集—数据管理—仿真验证”全流程方案，并完成 Demo。覆盖数据上传与切片、打标、场景重建、轨迹可视化质检、任务管理和仿真评价。" data-en="Designed an end-to-end data collection, data management and simulation-validation workflow, and built a demo covering upload and slicing, annotation, scene reconstruction, trajectory QA and simulation evaluation.">设计“数据采集—数据管理—仿真验证”全流程方案，并完成 Demo。覆盖数据上传与切片、打标、场景重建、轨迹可视化质检、任务管理和仿真评价。</p>
+              <div class="project-foot"><span>Product Design · Demo</span><span>View ↗</span></div>
             </div>
           </a>
-          <a class="project" href="https://github.com/wangwangsuibing" target="_blank" rel="noreferrer">
-            <div class="project-art">
+          <article class="project">
+            <div class="project-art dark">
               <svg viewBox="0 0 260 76" aria-hidden="true">
-                <path d="M8 59C55 58 59 20 105 20S157 57 202 33S232 18 252 17" fill="none" stroke="#6388ad" stroke-width="3" stroke-linecap="round"/>
-                <path d="M8 59C55 58 59 20 105 20S157 57 202 33S232 18 252 17" fill="none" stroke="#9eb8d1" stroke-width="1" stroke-dasharray="3 5"/>
-                <g fill="#fff" stroke="#6388ad" stroke-width="2"><circle cx="8" cy="59" r="5"/><circle cx="105" cy="20" r="5"/><circle cx="202" cy="33" r="5"/><circle cx="252" cy="17" r="5"/></g>
-                <g fill="#75879b" font-size="8"><text x="8" y="73">STATE</text><text x="89" y="10">INTENT</text><text x="184" y="51">TRAJECTORY</text></g>
+                <g fill="none" stroke="#a9c5df" stroke-width="1.5"><rect x="7" y="15" width="72" height="45" rx="7"/><rect x="94" y="15" width="72" height="45" rx="7"/><rect x="181" y="15" width="72" height="45" rx="7"/><path d="M79 37H94M166 37H181" stroke-dasharray="3 3"/></g>
+                <g fill="#dbe8f5" font-size="8" text-anchor="middle"><text x="43" y="34">RULE</text><text x="43" y="45">AGENT</text><text x="130" y="34">AI</text><text x="130" y="45">AGENT</text><text x="217" y="34">TRAFFIC</text><text x="217" y="45">SCENE</text></g>
               </svg>
             </div>
             <div class="project-body">
-              <h3 data-zh="换道决策与轨迹规划研究" data-en="Lane-Change Decision & Planning">换道决策与轨迹规划研究</h3>
-              <p data-zh="驾驶风格建模、元强化学习决策、Transformer 多模态轨迹生成与评价。" data-en="Driving-style modeling, meta-reinforcement-learning decisions, and Transformer-based multi-modal trajectory generation and evaluation.">驾驶风格建模、元强化学习决策、Transformer 多模态轨迹生成与评价。</p>
-              <div class="project-foot"><span>MAML-DQN · Transformer</span><span>Research ↗</span></div>
+              <h3 data-zh="世界模型交通智能体" data-en="World-Model Traffic Agents">世界模型交通智能体</h3>
+              <p data-zh="从 0 到 1 设计交通智能体架构，规划规则驱动的响应式智能体，以及由 AI 大模型驱动的对抗智能体，用于构造可交互的交通仿真场景。" data-en="Designed a traffic-agent architecture from 0 to 1, including rule-driven reactive agents and AI/LLM-driven adversarial agents for interactive traffic simulation.">从 0 到 1 设计交通智能体架构，规划规则驱动的响应式智能体，以及由 AI 大模型驱动的对抗智能体，用于构造可交互的交通仿真场景。</p>
+              <div class="project-foot"><span>Agent Architecture · 0→1</span><span>Product</span></div>
             </div>
-          </a>
-          <a class="project" href="https://github.com/wangwangsuibing" target="_blank" rel="noreferrer">
+          </article>
+          <article class="project">
             <div class="project-art green">
               <svg viewBox="0 0 260 76" aria-hidden="true">
                 <g fill="none" stroke="#739889" stroke-width="1.5"><path d="M18 57L75 18L128 45L184 14L242 48"/><path d="M18 57L128 45L242 48" stroke-dasharray="4 4"/><circle cx="18" cy="57" r="5" fill="#fff"/><circle cx="75" cy="18" r="5" fill="#fff"/><circle cx="128" cy="45" r="5" fill="#fff"/><circle cx="184" cy="14" r="5" fill="#fff"/><circle cx="242" cy="48" r="5" fill="#fff"/></g>
               </svg>
             </div>
             <div class="project-body">
-              <h3 data-zh="交通场景与仿真测试" data-en="Traffic Scenarios & Simulation">交通场景与仿真测试</h3>
-              <p data-zh="围绕场景管理、用例组织、闭环测试和结果评价开展工程实践。" data-en="Engineering practice around scenario management, test-case organization, closed-loop testing and evaluation.">围绕场景管理、用例组织、闭环测试和结果评价开展工程实践。</p>
-              <div class="project-foot"><span>Highway-Env · Testing</span><span>Explore ↗</span></div>
+              <h3 data-zh="自动驾驶仿真评价与测试" data-en="Autonomous Driving Simulation Evaluation">自动驾驶仿真评价与测试</h3>
+              <p data-zh="参与 Simone 仿真平台评价系统设计；搭建公路风险场景自动化测试体系，构建车辆运行指标，设计 120+ 测试用例，覆盖 9 类典型公路场景。" data-en="Contributed to the evaluation system for the Simone simulator and built automated highway-risk scenario testing, with vehicle-operation metrics and 120+ test cases across nine typical highway scenario categories.">参与 Simone 仿真平台评价系统设计；搭建公路风险场景自动化测试体系，构建车辆运行指标，设计 120+ 测试用例，覆盖 9 类典型公路场景。</p>
+              <div class="project-foot"><span>Simulation · Evaluation</span><span>Testing</span></div>
             </div>
-          </a>
-          <div class="project" aria-label="Technical notes">
+          </article>
+          <article class="project">
             <div class="project-art">
               <svg viewBox="0 0 260 76" aria-hidden="true">
-                <g fill="none" stroke="#8a9eb5" stroke-width="1.5"><rect x="76" y="6" width="108" height="64" rx="7"/><path d="M91 22H169M91 34H159M91 46H164M91 58H145"/></g>
-                <g fill="#6684a5"><circle cx="85" cy="22" r="2"/><circle cx="85" cy="34" r="2"/><circle cx="85" cy="46" r="2"/><circle cx="85" cy="58" r="2"/></g>
+                <path d="M8 59C55 58 59 20 105 20S157 57 202 33S232 18 252 17" fill="none" stroke="#6388ad" stroke-width="3" stroke-linecap="round"/>
+                <path d="M8 59C55 58 59 20 105 20S157 57 202 33S232 18 252 17" fill="none" stroke="#9eb8d1" stroke-width="1" stroke-dasharray="3 5"/>
+                <g fill="#fff" stroke="#6388ad" stroke-width="2"><circle cx="8" cy="59" r="5"/><circle cx="105" cy="20" r="5"/><circle cx="202" cy="33" r="5"/><circle cx="252" cy="17" r="5"/></g>
               </svg>
             </div>
             <div class="project-body">
-              <h3 data-zh="科研笔记与技术记录" data-en="Research Notes & Tech Logs">科研笔记与技术记录</h3>
-              <p data-zh="记录算法复现、实验分析、工程工具与学习过程。内容将持续整理更新。" data-en="Notes on algorithm reproduction, experiment analysis, engineering tools and ongoing learning.">记录算法复现、实验分析、工程工具与学习过程。内容将持续整理更新。</p>
-              <div class="project-foot"><span>Notes · Learning</span><span>Coming soon</span></div>
+              <h3 data-zh="考虑驾驶风格的换道决策与轨迹规划" data-en="Driving-Style-Aware Lane-Change Planning">考虑驾驶风格的换道决策与轨迹规划</h3>
+              <p data-zh="融合 ST-VRAE、KMeans 与 SVM 识别周车风格；研究驾驶风格条件流匹配、MAML-MDQN 换道决策及 Transformer 自车轨迹规划。" data-en="Combined ST-VRAE, KMeans and SVM for surrounding-driver style recognition; studied style-conditioned flow matching, MAML-MDQN lane-change decisions and Transformer-based ego trajectory planning.">融合 ST-VRAE、KMeans 与 SVM 识别周车风格；研究驾驶风格条件流匹配、MAML-MDQN 换道决策及 Transformer 自车轨迹规划。</p>
+              <div class="project-foot"><span>ST-VRAE · MAML-MDQN</span><span>Research</span></div>
             </div>
-          </div>
+          </article>
+          <article class="project">
+            <div class="project-art">
+              <svg viewBox="0 0 260 76" aria-hidden="true">
+                <g fill="none" stroke="#8a9eb5" stroke-width="1.5"><rect x="75" y="7" width="110" height="62" rx="7"/><path d="M90 22H170M90 34H158M90 46H164M90 58H146"/></g>
+                <g fill="#6684a5"><circle cx="84" cy="22" r="2"/><circle cx="84" cy="34" r="2"/><circle cx="84" cy="46" r="2"/><circle cx="84" cy="58" r="2"/></g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 data-zh="专利研究：自动驾驶换道决策" data-en="Patent Research: Lane-Change Decision">专利研究：自动驾驶换道决策</h3>
+              <p data-zh="参与两项换道决策相关专利研究，涉及基于 DDPG 的城市快速路换道决策，以及考虑驾驶风格的元强化学习换道决策模型。简历所列作者排序均为除导师外第一作者。" data-en="Contributed as first author excluding the supervisor to two patent research works: DDPG-based urban expressway lane-change decision and driving-style-aware meta-reinforcement-learning lane-change decision.">参与两项换道决策相关专利研究，涉及基于 DDPG 的城市快速路换道决策，以及考虑驾驶风格的元强化学习换道决策模型。简历所列作者排序均为除导师外第一作者。</p>
+              <div class="project-foot"><span>DDPG · Meta-RL</span><span>Research</span></div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-art green">
+              <svg viewBox="0 0 260 76" aria-hidden="true">
+                <g fill="none" stroke="#739889" stroke-width="1.5"><path d="M25 57H235M45 57V34H92V57M108 57V18H155V57M171 57V27H218V57"/><path d="M45 34L68 20L92 34M108 18L131 7L155 18M171 27L194 14L218 27" /></g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 data-zh="重卡多轴动力学与充电需求分析" data-en="Heavy-Truck Dynamics & Charging Demand">重卡多轴动力学与充电需求分析</h3>
+              <p data-zh="参与重卡多轴动力学自动驾驶模型设计；开展 G311 国省干线路网充电需求预测，使用遗传算法分析充电桩数量与能源配置。" data-en="Contributed to multi-axle dynamics modeling for autonomous heavy trucks and used a genetic algorithm to analyze charging demand, charger quantity and energy allocation along the G311 highway network.">参与重卡多轴动力学自动驾驶模型设计；开展 G311 国省干线路网充电需求预测，使用遗传算法分析充电桩数量与能源配置。</p>
+              <div class="project-foot"><span>Vehicle Dynamics · GA</span><span>Projects</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-head" id="education">
+          <h2 data-zh="教育经历" data-en="Education">教育经历</h2>
+          <span data-zh="Jilin University" data-en="Jilin University">Jilin University</span>
+        </div>
+        <div class="edu-grid">
+          <article class="card edu-card">
+            <h3 data-zh="吉林大学 · 交通运输（自动驾驶）" data-en="Jilin University · Transportation (Autonomous Driving)">吉林大学 · 交通运输（自动驾驶）</h3>
+            <p data-zh="硕士研究生｜研究关注自动驾驶算法、具身智能与数据闭环。" data-en="M.Eng. candidate｜Research interests include autonomous-driving algorithms, embodied AI and data loops.">硕士研究生｜研究关注自动驾驶算法、具身智能与数据闭环。</p>
+            <div class="edu-meta"><span>2024.09 — 2027.06</span><span data-zh="在读" data-en="In progress">在读</span></div>
+          </article>
+          <article class="card edu-card">
+            <h3 data-zh="吉林大学 · 交通工程" data-en="Jilin University · Traffic Engineering">吉林大学 · 交通工程</h3>
+            <p data-zh="本科｜学习数据结构、数据库、Python 与机器学习等课程。" data-en="B.Eng.｜Coursework included data structures, databases, Python and machine learning.">本科｜学习数据结构、数据库、Python 与机器学习等课程。</p>
+            <div class="edu-meta"><span>2020.09 — 2024.06</span><span data-zh="已毕业" data-en="Graduated">已毕业</span></div>
+          </article>
         </div>
 
         <div class="section-head" id="about">
@@ -333,7 +445,7 @@
             <img class="mini-avatar" src="https://avatars.githubusercontent.com/u/185475747?v=4" alt="">
             <div><div class="post-author">Wang Jiawei</div><div class="post-meta">PERSONAL NOTE</div></div>
           </div>
-          <p data-zh="我喜欢从真实问题出发，先把问题定义清楚，再通过数据、模型和实验逐步验证想法。除了自动驾驶算法，也关注数据平台、仿真工具和软件工程，希望让研究成果更容易复现、评估和落地。" data-en="I like starting from real problems: define them clearly, then use data, models and experiments to test ideas step by step. Beyond autonomous-driving algorithms, I am also interested in data platforms, simulation tools and software engineering — making research easier to reproduce, evaluate and put into practice.">我喜欢从真实问题出发，先把问题定义清楚，再通过数据、模型和实验逐步验证想法。除了自动驾驶算法，也关注数据平台、仿真工具和软件工程，希望让研究成果更容易复现、评估和落地。</p>
+          <p data-zh="我目前就读于吉林大学交通运输（自动驾驶）专业，研究兴趣包括自动驾驶换道决策、轨迹规划、具身智能与世界模型数据闭环。实践经历覆盖产品需求分析、算法与仿真测试协作、智能体架构设计和数据平台方案设计。我希望持续探索算法研究与产品工程之间的连接，让技术方案真正服务于场景和用户。" data-en="I am pursuing a master’s degree in Transportation (Autonomous Driving) at Jilin University. My interests include lane-change decision making, motion planning, embodied AI and world-model data loops. My practical experience spans product requirements, algorithm and simulation testing collaboration, agent architecture and data-platform design. I enjoy connecting research with product engineering and real-world use cases.">我目前就读于吉林大学交通运输（自动驾驶）专业，研究兴趣包括自动驾驶换道决策、轨迹规划、具身智能与世界模型数据闭环。实践经历覆盖产品需求分析、算法与仿真测试协作、智能体架构设计和数据平台方案设计。我希望持续探索算法研究与产品工程之间的连接，让技术方案真正服务于场景和用户。</p>
         </article>
 
         <a class="card guest" href="https://github.com/wangwangsuibing/wangjiawei/issues/new?title=Hello%20Wang&body=Hi%20Wang%2C%0A%0A" target="_blank" rel="noreferrer">
@@ -357,7 +469,7 @@
         <section class="card side-card">
           <h2 class="side-title" data-zh="常用技术" data-en="Toolbox">常用技术</h2>
           <div class="stack">
-            <span>Python</span><span>PyTorch</span><span>Transformers</span><span>Stable-Baselines3</span><span>highD</span><span>Highway-Env</span><span>FastAPI</span><span>JavaScript</span><span>Git</span>
+            <span>Python</span><span>Linux</span><span>SQL</span><span>Figma</span><span>Visio</span><span>VISSIM</span><span>CAD</span><span>Cursor</span><span>Feishu</span><span>WPS</span><span>highD</span><span>Highway-Env</span>
           </div>
         </section>
 
@@ -369,7 +481,7 @@
         </section>
       </aside>
     </div>
-    <footer>© 2026 Wang Jiawei · Built with curiosity and a little bit of code.</footer>
+    <footer>© 2026 Wang Jiawei · Jilin University · Autonomous Driving & Embodied AI</footer>
   </main>
 
   <script>
